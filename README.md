@@ -39,3 +39,7 @@ I designed the database tables, created the User, AuctionItem, Category, Bid, Sa
 
 **Deliverables completed:** Database schema, six models, and database tests.
 
+### Day 4 — Database Design and Implementation
+
+
+

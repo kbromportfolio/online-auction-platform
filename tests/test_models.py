@@ -75,3 +75,19 @@ def test_user_cannot_add_same_item_to_watchlist_twice(app):
     with pytest.raises(IntegrityError):
         db.session.commit()
     db.session.rollback()
+
+
+def test_database_enforces_foreign_keys(app):
+    item = AuctionItem(
+        title="Unowned item",
+        description="This item references records that do not exist.",
+        starting_price=Decimal("5.00"),
+        current_price=Decimal("5.00"),
+        seller_id=999,
+        category_id=999,
+    )
+    db.session.add(item)
+
+    with pytest.raises(IntegrityError):
+        db.session.commit()
+    db.session.rollback()
