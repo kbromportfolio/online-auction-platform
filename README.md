@@ -39,7 +39,11 @@ I designed the database tables, created the User, AuctionItem, Category, Bid, Sa
 
 **Deliverables completed:** Database schema, six models, and database tests.
 
-### Day 4 — Database Design and Implementation
+### Day 5 — User Registration and Authentication
 
+I built registration and login forms, added password hashing and account creation, configured Flask-Login sessions, added CSRF-protected logout and a login-required account page, and tested the authentication flows.
 
+**Deliverables completed:** Working user authentication and access control.
+
+The app generates a random session secret when `SECRET_KEY` is not set. Configure a stable, private `SECRET_KEY` in the environment for persistent sessions, especially in production.
 

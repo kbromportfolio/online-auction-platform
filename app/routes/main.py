@@ -1,4 +1,5 @@
 from flask import Blueprint, render_template
+from flask_login import current_user, login_required
 
 
 main = Blueprint("main", __name__)
@@ -7,3 +8,9 @@ main = Blueprint("main", __name__)
 @main.route("/")
 def index():
     return render_template("index.html")
+
+
+@main.route("/account")
+@login_required
+def account():
+    return render_template("account.html", user=current_user)
