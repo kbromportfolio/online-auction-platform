@@ -47,3 +47,9 @@ I built registration and login forms, added password hashing and account creatio
 
 The app generates a random session secret when `SECRET_KEY` is not set. Configure a stable, private `SECRET_KEY` in the environment for persistent sessions, especially in production.
 
+### Day 6 — Auction Creation and Item Management
+
+I implemented auction creation and editing for authenticated sellers, category selection and filtering, image uploads with file-type and size validation, auction listing and detail pages, seller management, and protected delete/edit actions.
+
+**Deliverables completed:** Auction creation form, category support, validated image uploads, auction listings and details, and seller item management.
+

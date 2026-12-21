@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}{% if auction %}Edit{% else %}Create{% endif %} auction | Online Auction Platform{% endblock %}
+
+{% block content %}
+    <h1>{% if auction %}Edit auction{% else %}Create auction{% endif %}</h1>
+    <form method="post" enctype="multipart/form-data">
+        {{ form.hidden_tag() }}
+        <p>
+            {{ form.title.label }}
+            {{ form.title }}
+            {% for error in form.title.errors %}<span role="alert">{{ error }}</span>{% endfor %}
+        </p>
+        <p>
+            {{ form.description.label }}
+            {{ form.description }}
+            {% for error in form.description.errors %}<span role="alert">{{ error }}</span>{% endfor %}
+        </p>
+        <p>
+            {{ form.starting_price.label }}
+            {{ form.starting_price(step="0.01", min="0.01") }}
+            {% for error in form.starting_price.errors %}<span role="alert">{{ error }}</span>{% endfor %}
+        </p>
+        <p>
+            {{ form.category_id.label }}
+            {{ form.category_id }}
+            {% for error in form.category_id.errors %}<span role="alert">{{ error }}</span>{% endfor %}
+        </p>
+        <p>
+            {{ form.image.label }}
+            {{ form.image(accept="image/jpeg,image/png,image/gif,image/webp") }}
+            {% for error in form.image.errors %}<span role="alert">{{ error }}</span>{% endfor %}
+        </p>
+        {{ form.submit }}
+    </form>
+{% endblock %}

@@ -1,10 +1,12 @@
 from flask import Flask
 from sqlalchemy import event
+from sqlalchemy import inspect, text
 
 from app.extensions import csrf, db, login_manager, migrate
 from app.forms.logout_form import LogoutForm
 from app.models import AuctionItem, Bid, Category, Sale, User, Watchlist
 from app.routes.auth import auth
+from app.routes.auctions import auctions
 from app.routes.main import main
 
 
@@ -39,6 +41,13 @@ def create_app(config_object="config.config.Config"):
                 cursor = dbapi_connection.cursor()
                 cursor.execute("PRAGMA foreign_keys=ON")
                 cursor.close()
+            if inspect(db.engine).has_table("auction_items"):
+                columns = {column["name"] for column in inspect(db.engine).get_columns("auction_items")}
+                if "image_filename" not in columns:
+                    db.session.execute(text(
+                        "ALTER TABLE auction_items ADD COLUMN image_filename VARCHAR(255)"
+                    ))
+                    db.session.commit()
 
     migrate.init_app(app, db)
     csrf.init_app(app)
@@ -48,6 +57,7 @@ def create_app(config_object="config.config.Config"):
     login_manager.init_app(app)
     app.register_blueprint(main)
     app.register_blueprint(auth)
+    app.register_blueprint(auctions)
 
     @app.context_processor
     def provide_logout_form():

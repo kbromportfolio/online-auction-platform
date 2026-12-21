@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Auctions | Online Auction Platform{% endblock %}
+
+{% block content %}
+    <h1>Auctions</h1>
+    <form method="get" action="{{ url_for('auctions.list_auctions') }}">
+        <label for="q">Search</label>
+        <input id="q" name="q" value="{{ search }}">
+        <label for="category">Category</label>
+        <select id="category" name="category">
+            <option value="">All categories</option>
+            {% for category_id, name in categories %}
+                <option value="{{ category_id }}" {% if category_id == selected_category %}selected{% endif %}>{{ name }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Filter</button>
+    </form>
+
+    {% if items %}
+        <ul>
+        {% for item in items %}
+            <li>
+                {% if item.image_filename %}
+                    <img src="{{ url_for('static', filename='uploads/' ~ item.image_filename) }}" alt="{{ item.title }}" width="160">
+                {% endif %}
+                <h2><a href="{{ url_for('auctions.detail', item_id=item.id) }}">{{ item.title }}</a></h2>
+                <p>{{ item.description }}</p>
+                <p>Category: {{ item.category.name }}</p>
+                <p>Current price: {{ "%.2f"|format(item.current_price) }}</p>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No auctions found.</p>
+    {% endif %}
+{% endblock %}

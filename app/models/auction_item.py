@@ -25,6 +25,7 @@ class AuctionItem(db.Model):
         nullable=False,
         index=True,
     )
+    image_filename = db.Column(db.String(255))
     created_at = db.Column(db.DateTime, nullable=False, default=db.func.now())
 
     seller = db.relationship(
