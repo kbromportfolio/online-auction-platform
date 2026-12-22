@@ -1,5 +1,5 @@
 import os
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from uuid import uuid4
 
 from flask import Blueprint, abort, current_app, flash, redirect, render_template, request, url_for
@@ -77,6 +77,12 @@ def list_auctions():
     query = AuctionItem.query
     category_id = request.args.get("category", type=int)
     search = request.args.get("q", "").strip()
+    min_price = (request.args.get("min_price") or request.args.get("price_min") or "").strip()
+    max_price = (request.args.get("max_price") or request.args.get("price_max") or "").strip()
+    page = request.args.get("page", 1, type=int)
+    if page is None or page < 1:
+        page = 1
+
     if category_id:
         query = query.filter(AuctionItem.category_id == category_id)
     if search:
@@ -84,13 +90,38 @@ def list_auctions():
         query = query.filter(
             or_(AuctionItem.title.ilike(pattern), AuctionItem.description.ilike(pattern))
         )
-    items = query.order_by(AuctionItem.created_at.desc()).all()
+    try:
+        if min_price:
+            parsed_min = Decimal(min_price)
+            if parsed_min.is_finite():
+                query = query.filter(AuctionItem.current_price >= parsed_min)
+            else:
+                min_price = ""
+    except (InvalidOperation, ValueError):
+        min_price = ""
+    try:
+        if max_price:
+            parsed_max = Decimal(max_price)
+            if parsed_max.is_finite():
+                query = query.filter(AuctionItem.current_price <= parsed_max)
+            else:
+                max_price = ""
+    except (InvalidOperation, ValueError):
+        max_price = ""
+
+    pagination = (
+        query.order_by(AuctionItem.created_at.desc(), AuctionItem.id.desc())
+        .paginate(page=page, per_page=10, error_out=False)
+    )
     return render_template(
         "auctions/list.html",
-        items=items,
+        items=pagination.items,
+        pagination=pagination,
         categories=_category_choices(),
         selected_category=category_id,
         search=search,
+        min_price=min_price,
+        max_price=max_price,
     )
 
 

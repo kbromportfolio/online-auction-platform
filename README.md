@@ -53,3 +53,8 @@ I implemented auction creation and editing for authenticated sellers, category s
 
 **Deliverables completed:** Auction creation form, category support, validated image uploads, auction listings and details, and seller item management.
 
+### Day 7 — Search, Filtering and Pagination
+
+I added keyword and category filtering to auction listings, plus minimum and maximum current-price filters. Listing results are paginated in groups of 10 with previous/next navigation that preserves the active search and filters.
+
+**Deliverables completed:** Search functionality, category and price filters, and paginated auction listings.

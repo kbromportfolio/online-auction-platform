@@ -116,3 +116,64 @@ def test_auction_listing_supports_category_and_search(app):
     )
     assert response.status_code == 200
     assert b"Rare novel" in response.data
+
+
+def test_auction_listing_supports_price_filters(app):
+    seller = User(username="seller", email="seller@example.com")
+    seller.set_password("test-password")
+    category = Category(name="Collectibles")
+    inexpensive = AuctionItem(
+        title="Small collectible",
+        description="An inexpensive item.",
+        starting_price=10,
+        current_price=10,
+        seller=seller,
+        category=category,
+    )
+    expensive = AuctionItem(
+        title="Rare collectible",
+        description="A valuable item.",
+        starting_price=100,
+        current_price=100,
+        seller=seller,
+        category=category,
+    )
+    db.session.add_all([seller, category, inexpensive, expensive])
+    db.session.commit()
+
+    response = app.test_client().get(
+        "/auctions",
+        query_string={"min_price": "50", "max_price": "150"},
+    )
+    assert response.status_code == 200
+    assert b"Rare collectible" in response.data
+    assert b"Small collectible" not in response.data
+
+
+def test_auction_listing_is_paginated(app):
+    seller = User(username="seller", email="seller@example.com")
+    seller.set_password("test-password")
+    category = Category(name="Books")
+    db.session.add_all([seller, category])
+
+    for number in range(12):
+        db.session.add(AuctionItem(
+            title=f"Book {number}",
+            description="A paginated test listing.",
+            starting_price=number + 1,
+            current_price=number + 1,
+            seller=seller,
+            category=category,
+        ))
+    db.session.commit()
+
+    client = app.test_client()
+    first_page = client.get("/auctions")
+    assert first_page.status_code == 200
+    assert b"Page 1 of 2" in first_page.data
+    assert b"Next" in first_page.data
+
+    second_page = client.get("/auctions", query_string={"page": 2})
+    assert second_page.status_code == 200
+    assert b"Page 2 of 2" in second_page.data
+    assert b"Previous" in second_page.data
