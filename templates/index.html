@@ -1,9 +1,14 @@
 {% extends "base.html" %}
 
 {% block content %}
-    <h1>Online Auction Platform</h1>
-    <p>Discover and bid on items in our online auctions.</p>
-    <p><a href="{{ url_for('auctions.list_auctions') }}">Browse auctions</a></p>
+    <section class="hero">
+        <div>
+            <p class="eyebrow">Live marketplace</p>
+            <h1>Find remarkable items. Place the winning bid.</h1>
+            <p>Browse curated auctions, follow favorites, and manage bids and sales from one account.</p>
+            <a class="button" href="{{ url_for('auctions.list_auctions') }}">Browse auctions</a>
+        </div>
+    </section>
     {% if current_user.is_authenticated %}
         <p>Welcome back, {{ current_user.username }}.</p>
     {% else %}

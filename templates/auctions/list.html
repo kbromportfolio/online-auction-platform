@@ -22,9 +22,9 @@
     </form>
 
     {% if items %}
-        <ul>
+        <ul class="auction-grid">
         {% for item in items %}
-            <li>
+            <li class="auction-card">
                 {% if item.image_filename %}
                     <img src="{{ url_for('static', filename='uploads/' ~ item.image_filename) }}" alt="{{ item.title }}" width="160">
                 {% endif %}

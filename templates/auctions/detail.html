@@ -51,7 +51,7 @@
         {% if current_user.is_authenticated and auction.seller_id == current_user.id %}
             <p>
                 <a href="{{ url_for('auctions.edit_auction', item_id=auction.id) }}">Edit</a>
-                <form action="{{ url_for('auctions.delete_auction', item_id=auction.id) }}" method="post" style="display:inline">
+                <form class="inline-form" action="{{ url_for('auctions.delete_auction', item_id=auction.id) }}" method="post">
                     {{ logout_form.hidden_tag() }}
                     <button type="submit" onclick="return confirm('Delete this auction?')">Delete</button>
                 </form>

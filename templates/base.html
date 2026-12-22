@@ -4,9 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Online Auction Platform{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
 </head>
 <body>
-    <header>
+    <header class="site-header">
         <nav aria-label="Main navigation">
             <a href="{{ url_for('main.index') }}">Home</a>
             <a href="{{ url_for('auctions.list_auctions') }}">Auctions</a>
@@ -25,7 +26,7 @@
             {% endif %}
         </nav>
     </header>
-    <main>
+    <main class="container">
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
                 <ul aria-live="polite">

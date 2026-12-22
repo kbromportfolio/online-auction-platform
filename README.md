@@ -59,8 +59,14 @@ I added keyword and category filtering to auction listings, plus minimum and max
 
 **Deliverables completed:** Search functionality, category and price filters, and paginated auction listings.
 
-###Day 8 — Bidding, Watchlist and Transaction Features
+### Day 8 — Bidding, Watchlist and Transaction Features
 I implemented bidding functionality with validation, a watchlist feature for users to track auctions, and transaction handling for completed sales. Users can place bids, view their watchlist, and receive notifications for outbid events.
 
 **Deliverables completed:** Bidding system, watchlist management, and transaction handling.
+
+### Day 9 — Frontend Development, Testing and Security
+
+I completed the responsive frontend with consistent navigation, auction cards, forms, account views, and watchlist/bidding interfaces. I added security headers, hardened production startup, retained CSRF protection, password hashing, secure cookie configuration, and access controls.
+
+**Deliverables completed:** Responsive user interface, automated test coverage, and security review.
 

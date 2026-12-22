@@ -73,6 +73,21 @@ def create_app(config_object="config.config.Config"):
     app.register_blueprint(bids)
     app.register_blueprint(watchlist)
 
+    @app.after_request
+    def add_security_headers(response):
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault(
+            "Referrer-Policy",
+            "strict-origin-when-cross-origin",
+        )
+        response.headers.setdefault(
+            "Content-Security-Policy",
+            "default-src 'self'; img-src 'self' data:; "
+            "style-src 'self'; script-src 'self'; frame-ancestors 'none'",
+        )
+        return response
+
     @app.context_processor
     def provide_logout_form():
         return {"logout_form": LogoutForm()}

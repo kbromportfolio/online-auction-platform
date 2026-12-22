@@ -10,7 +10,7 @@
             <li>
                 <a href="{{ url_for('auctions.detail', item_id=entry.auction_item.id) }}">{{ entry.auction_item.title }}</a>
                 - {{ "%.2f"|format(entry.auction_item.current_price) }}
-                <form action="{{ url_for('watchlist.remove_from_watchlist', item_id=entry.auction_item.id) }}" method="post" style="display:inline">
+                <form class="inline-form" action="{{ url_for('watchlist.remove_from_watchlist', item_id=entry.auction_item.id) }}" method="post">
                     {{ logout_form.hidden_tag() }}
                     <button type="submit">Remove</button>
                 </form>
