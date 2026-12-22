@@ -6,4 +6,7 @@
     <h1>My account</h1>
     <p>Signed in as {{ user.username }} ({{ user.email }}).</p>
     <p><a href="{{ url_for('auctions.manage_auctions') }}">Manage my auctions</a></p>
+    <p><a href="{{ url_for('bids.bid_history') }}">My bid history</a></p>
+    <p><a href="{{ url_for('watchlist.view_watchlist') }}">My watchlist</a></p>
+    <p><a href="{{ url_for('bids.sales') }}">My purchases and sales</a></p>
 {% endblock %}

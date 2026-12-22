@@ -58,3 +58,9 @@ I implemented auction creation and editing for authenticated sellers, category s
 I added keyword and category filtering to auction listings, plus minimum and maximum current-price filters. Listing results are paginated in groups of 10 with previous/next navigation that preserves the active search and filters.
 
 **Deliverables completed:** Search functionality, category and price filters, and paginated auction listings.
+
+###Day 8 — Bidding, Watchlist and Transaction Features
+I implemented bidding functionality with validation, a watchlist feature for users to track auctions, and transaction handling for completed sales. Users can place bids, view their watchlist, and receive notifications for outbid events.
+
+**Deliverables completed:** Bidding system, watchlist management, and transaction handling.
+

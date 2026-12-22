@@ -13,6 +13,41 @@
         <p>Starting price: {{ "%.2f"|format(auction.starting_price) }}</p>
         <p>Current price: {{ "%.2f"|format(auction.current_price) }}</p>
         <p>Seller: {{ auction.seller.username }}</p>
+        <p>Ends: {{ auction.end_time.strftime('%Y-%m-%d %H:%M') if auction.end_time else 'Not set' }}</p>
+        {% if auction.is_expired %}
+            <p><strong>This auction has expired.</strong></p>
+        {% endif %}
+        {% if current_user.is_authenticated %}
+            {% set in_watchlist = auction.watchlist_entries
+                | selectattr('user_id', 'equalto', current_user.id)
+                | list %}
+            {% if in_watchlist %}
+                <form action="{{ url_for('watchlist.remove_from_watchlist', item_id=auction.id) }}" method="post">
+                    {{ logout_form.hidden_tag() }}
+                    <button type="submit">Remove from watchlist</button>
+                </form>
+            {% else %}
+                <form action="{{ url_for('watchlist.add_to_watchlist', item_id=auction.id) }}" method="post">
+                    {{ logout_form.hidden_tag() }}
+                    <button type="submit">Add to watchlist</button>
+                </form>
+            {% endif %}
+        {% endif %}
+        {% if current_user.is_authenticated and auction.seller_id != current_user.id and not auction.is_expired and auction.sale is none %}
+            <form action="{{ url_for('bids.place_bid', item_id=auction.id) }}" method="post">
+                {{ logout_form.hidden_tag() }}
+                <label for="bid_amount">Bid amount</label>
+                <input id="bid_amount" name="amount" type="number" min="0.01" step="0.01" required>
+                <button type="submit">Place bid</button>
+            </form>
+        {% endif %}
+        {% if current_user.is_authenticated and auction.seller_id == current_user.id %}
+            <form action="{{ url_for('bids.close_auction', item_id=auction.id) }}" method="post">
+                {{ logout_form.hidden_tag() }}
+                <button type="submit">Close auction and record sale</button>
+            </form>
+        {% endif %}
+        <p><a href="{{ url_for('bids.bid_history', item_id=auction.id) }}">View bid history</a></p>
         {% if current_user.is_authenticated and auction.seller_id == current_user.id %}
             <p>
                 <a href="{{ url_for('auctions.edit_auction', item_id=auction.id) }}">Edit</a>

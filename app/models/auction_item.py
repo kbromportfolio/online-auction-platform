@@ -1,3 +1,5 @@
+from datetime import datetime, timedelta, timezone
+
 from app.extensions import db
 
 
@@ -26,6 +28,11 @@ class AuctionItem(db.Model):
         index=True,
     )
     image_filename = db.Column(db.String(255))
+    end_time = db.Column(
+        db.DateTime,
+        nullable=False,
+        default=lambda: datetime.utcnow() + timedelta(days=7),
+    )
     created_at = db.Column(db.DateTime, nullable=False, default=db.func.now())
 
     seller = db.relationship(
@@ -50,3 +57,27 @@ class AuctionItem(db.Model):
         back_populates="auction_item",
         cascade="all, delete-orphan",
     )
+
+    @property
+    def end_date(self):
+        return self.end_time
+
+    @end_date.setter
+    def end_date(self, value):
+        self.end_time = value
+
+    @property
+    def expires_at(self):
+        return self.end_time
+
+    @expires_at.setter
+    def expires_at(self, value):
+        self.end_time = value
+
+    @property
+    def is_expired(self):
+        if self.end_time is None:
+            return False
+        if self.end_time.tzinfo is not None:
+            return datetime.now(timezone.utc) >= self.end_time
+        return datetime.utcnow() >= self.end_time

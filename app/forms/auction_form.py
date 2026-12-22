@@ -18,6 +18,7 @@ class AuctionForm(FlaskForm):
         places=2,
         validators=[DataRequired(), NumberRange(min=0.01)],
     )
+    end_time = StringField("Auction end time")
     category_id = SelectField(
         "Category",
         coerce=int,

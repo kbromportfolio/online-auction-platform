@@ -1,4 +1,5 @@
 import os
+from datetime import datetime, timedelta
 from decimal import Decimal, InvalidOperation
 from uuid import uuid4
 
@@ -34,6 +35,22 @@ def _ensure_categories():
 
 def _allowed_image(filename):
     return "." in filename and filename.rsplit(".", 1)[1].lower() in ALLOWED_IMAGE_EXTENSIONS
+
+
+def _parse_end_time(value):
+    if value:
+        try:
+            parsed = datetime.strptime(str(value).strip(), "%Y-%m-%dT%H:%M")
+        except ValueError:
+            try:
+                parsed = datetime.fromisoformat(str(value).strip().replace("Z", "+00:00"))
+            except ValueError:
+                parsed = None
+        if parsed is not None:
+            if parsed.tzinfo is not None:
+                parsed = parsed.replace(tzinfo=None)
+            return parsed
+    return datetime.utcnow() + timedelta(days=7)
 
 
 def _save_image(image):
@@ -154,6 +171,9 @@ def create_auction():
             form.image.errors.append(str(error))
             return render_template("auctions/form.html", form=form, auction=None)
 
+        end_time = _parse_end_time(
+            request.form.get("end_time") or request.form.get("end_date") or request.form.get("expires_at")
+        )
         item = AuctionItem(
             title=form.title.data.strip(),
             description=form.description.data.strip(),
@@ -162,6 +182,7 @@ def create_auction():
             category_id=form.category_id.data,
             seller_id=current_user.id,
             image_filename=image_filename,
+            end_time=end_time,
         )
         db.session.add(item)
         db.session.commit()
@@ -200,6 +221,13 @@ def edit_auction(item_id):
         item.title = form.title.data.strip()
         item.description = form.description.data.strip()
         item.category_id = form.category_id.data
+        end_time_value = (
+            request.form.get("end_time")
+            or request.form.get("end_date")
+            or request.form.get("expires_at")
+        )
+        if end_time_value:
+            item.end_time = _parse_end_time(end_time_value)
 
         new_price = Decimal(str(form.starting_price.data))
         if not item.bids:
@@ -223,6 +251,7 @@ def edit_auction(item_id):
     if request.method == "GET":
         form.category_id.data = item.category_id
         form.starting_price.data = item.starting_price
+        form.end_time.data = item.end_time.strftime("%Y-%m-%dT%H:%M") if item.end_time else ""
     return render_template("auctions/form.html", form=form, auction=item)
 
 

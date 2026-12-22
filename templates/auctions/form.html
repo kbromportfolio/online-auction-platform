@@ -27,6 +27,11 @@
             {% for error in form.category_id.errors %}<span role="alert">{{ error }}</span>{% endfor %}
         </p>
         <p>
+            {{ form.end_time.label }}
+            {{ form.end_time(type="datetime-local") }}
+            {% for error in form.end_time.errors %}<span role="alert">{{ error }}</span>{% endfor %}
+        </p>
+        <p>
             {{ form.image.label }}
             {{ form.image(accept="image/jpeg,image/png,image/gif,image/webp") }}
             {% for error in form.image.errors %}<span role="alert">{{ error }}</span>{% endfor %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Purchases and sales | Online Auction Platform{% endblock %}
+
+{% block content %}
+    <h1>My purchases</h1>
+    {% if purchases %}
+        <ul>
+        {% for sale in purchases %}
+            <li>{{ sale.auction_item.title }} - {{ "%.2f"|format(sale.final_price) }}</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>You have no purchases.</p>
+    {% endif %}
+
+    <h1>My sales</h1>
+    {% if selling_sales %}
+        <ul>
+        {% for sale in selling_sales %}
+            <li>{{ sale.auction_item.title }} - sold to {{ sale.buyer.username }} for {{ "%.2f"|format(sale.final_price) }}</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>You have no sales.</p>
+    {% endif %}
+{% endblock %}

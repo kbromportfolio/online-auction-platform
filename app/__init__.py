@@ -8,6 +8,8 @@ from app.models import AuctionItem, Bid, Category, Sale, User, Watchlist
 from app.routes.auth import auth
 from app.routes.auctions import auctions
 from app.routes.main import main
+from app.routes.bids import bids
+from app.routes.watchlist import watchlist
 
 
 @login_manager.user_loader
@@ -48,6 +50,16 @@ def create_app(config_object="config.config.Config"):
                         "ALTER TABLE auction_items ADD COLUMN image_filename VARCHAR(255)"
                     ))
                     db.session.commit()
+                columns = {column["name"] for column in inspect(db.engine).get_columns("auction_items")}
+                if "end_time" not in columns:
+                    db.session.execute(text(
+                        "ALTER TABLE auction_items ADD COLUMN end_time DATETIME"
+                    ))
+                    db.session.execute(text(
+                        "UPDATE auction_items SET end_time = datetime(created_at, '+7 days') "
+                        "WHERE end_time IS NULL"
+                    ))
+                    db.session.commit()
 
     migrate.init_app(app, db)
     csrf.init_app(app)
@@ -58,6 +70,8 @@ def create_app(config_object="config.config.Config"):
     app.register_blueprint(main)
     app.register_blueprint(auth)
     app.register_blueprint(auctions)
+    app.register_blueprint(bids)
+    app.register_blueprint(watchlist)
 
     @app.context_processor
     def provide_logout_form():

@@ -14,6 +14,7 @@
                 <a href="{{ url_for('main.account') }}">My account</a>
                 <a href="{{ url_for('auctions.create_auction') }}">Create auction</a>
                 <a href="{{ url_for('auctions.manage_auctions') }}">Manage auctions</a>
+                <a href="{{ url_for('watchlist.view_watchlist') }}">Watchlist</a>
                 <form action="{{ url_for('auth.logout') }}" method="post">
                     {{ logout_form.hidden_tag() }}
                     {{ logout_form.submit() }}

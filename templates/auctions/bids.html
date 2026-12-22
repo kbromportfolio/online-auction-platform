@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Bid history for {{ auction.title }} | Online Auction Platform{% endblock %}
+
+{% block content %}
+    <h1>Bid history: {{ auction.title }}</h1>
+    {% if bids %}
+        <ol>
+        {% for bid in bids %}
+            <li>{{ bid.bidder.username }} bid {{ "%.2f"|format(bid.amount) }} on {{ bid.created_at.strftime('%Y-%m-%d %H:%M') }}</li>
+        {% endfor %}
+        </ol>
+    {% else %}
+        <p>No bids have been placed.</p>
+    {% endif %}
+{% endblock %}
