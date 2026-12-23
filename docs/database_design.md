@@ -6,7 +6,7 @@ The application uses SQLAlchemy and six related tables. `id` is the integer prim
 | --- | --- |
 | `users` | `id`; `username` String(80), required and unique; `email` String(255), required and unique; `password_hash` String(256), required; `created_at` DateTime, required |
 | `categories` | `id`; `name` String(80), required and unique; `description` Text, optional |
-| `auction_items` | `id`; `title` String(160), required; `description` Text, required; `starting_price` Numeric(10, 2), required; `current_price` Numeric(10, 2), required; `seller_id` Integer, required FK to `users.id`; `category_id` Integer, required FK to `categories.id`; `created_at` DateTime, required |
+| `auction_items` | `id`; `title` String(160), required; `description` Text, required; `starting_price` Numeric(10, 2), required; `current_price` Numeric(10, 2), required; `seller_id` Integer, required FK to `users.id`; `category_id` Integer, required FK to `categories.id`; `image_filename` String(255), optional; `end_time` DateTime, required; `created_at` DateTime, required |
 | `bids` | `id`; `amount` Numeric(10, 2), required; `bidder_id` Integer, required FK to `users.id`; `auction_item_id` Integer, required FK to `auction_items.id`; `created_at` DateTime, required |
 | `sales` | `id`; `auction_item_id` Integer, required unique FK to `auction_items.id`; `buyer_id` Integer, required FK to `users.id`; `final_price` Numeric(10, 2), required; `sold_at` DateTime, required |
 | `watchlists` | `id`; `user_id` Integer, required FK to `users.id`; `auction_item_id` Integer, required FK to `auction_items.id`; `created_at` DateTime, required |

@@ -70,3 +70,108 @@ I completed the responsive frontend with consistent navigation, auction cards, f
 
 **Deliverables completed:** Responsive user interface, automated test coverage, and security review.
 
+### Day 10 — Documentation, Final Testing 
+
+The final application was tested end-to-end and the project documentation was completed.
+
+- Installation and setup instructions are provided below.
+- Main features and database design are documented.
+- The complete automated pytest suite passes.
+- Screenshots from the working application are stored in `screenshots/`.
+
+## Installation and Setup
+
+### Requirements
+
+- Windows 10 or later
+- Python 3.10 or later
+- PowerShell
+
+### 1. Clone the repository
+
+```powershell
+git clone https://github.com/kbromportfolio/online-auction-platform.git
+cd online-auction-platform
+```
+
+### 2. Create and activate a virtual environment
+
+```powershell
+py -3.10 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+If PowerShell blocks activation, allow scripts for the current user:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
+### 3. Configure the application
+
+The application uses SQLite by default. An optional environment configuration can be used:
+
+```powershell
+$env:SECRET_KEY = "replace-with-a-long-random-secret"
+$env:DATABASE_URL = "sqlite:///auction.db"
+$env:SESSION_COOKIE_SECURE = "false"
+```
+
+For production, set `SECRET_KEY` to a stable private value, set `SESSION_COOKIE_SECURE=true`, and use a production-ready database and HTTPS server.
+
+### 4. Initialize and run
+
+```powershell
+python .\run.py
+```
+
+Open <http://127.0.0.1:5000>. The SQLite database is created at `instance/auction.db` when the application initializes.
+
+## Application Features
+
+- Account registration and login with hashed passwords and Flask-Login sessions.
+- CSRF protection and seller/user authorization checks.
+- Create, edit, delete, list, search, filter, and paginate auctions.
+- Category-based auction organization.
+- Auction image upload with file-type and size validation.
+- Bid submission with active-auction, positive-amount, low-bid, and self-bidding checks.
+- Watchlist add/remove actions and watchlist viewing.
+- Auction closing, bid history, sale creation, and sales history.
+- Responsive pages for registration, login, account, auctions, bids, watchlist, and sales.
+- Security response headers and secure cookie configuration options.
+
+## Usage Workflow
+
+1. Register a seller account.
+2. Sign in and create an auction with a title, description, starting price, category, and optional image.
+3. Sign out and register or sign in as a bidder.
+4. Browse or search auctions and open an auction detail page.
+5. Place a valid bid or add the auction to the watchlist.
+6. Sign in as the seller and close the auction.
+7. Review the sale and bid history from the account features.
+
+## Testing
+
+Run the complete test suite:
+
+```powershell
+python -m pytest -q
+```
+
+The suite covers registration and authentication, auction lifecycle operations, search and pagination, bidding and sales, watchlists, database constraints, and security headers.
+
+See [testing report](docs/testing_report.md) and [database design](docs/database_design.md) for details.
+
+## Screenshots
+
+Application screenshots are available in [`screenshots/`](screenshots/):
+
+- `home.png` - Home page
+- `auctions.png` - Auction listing and filters
+- `auction-detail.png` - Auction detail and bid history
+- `register.png` - Registration page
+- `login.png` - Login page
+- `account.png` - Authenticated account page
+
