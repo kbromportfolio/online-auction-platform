@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, render_template
 from sqlalchemy import event
 from sqlalchemy import inspect, text
 
@@ -8,7 +8,7 @@ from app.models import AuctionItem, Bid, Category, Sale, User, Watchlist
 from app.routes.auth import auth
 from app.routes.auctions import auctions
 from app.routes.main import main
-from app.routes.bids import bids
+from app.routes.bids import bids, close_expired_auctions
 from app.routes.watchlist import watchlist
 
 
@@ -72,6 +72,19 @@ def create_app(config_object="config.config.Config"):
     app.register_blueprint(auctions)
     app.register_blueprint(bids)
     app.register_blueprint(watchlist)
+
+    @app.before_request
+    def close_expired_auctions_before_request():
+        close_expired_auctions()
+
+    @app.errorhandler(404)
+    def not_found(_error):
+        return render_template("404.html"), 404
+
+    @app.errorhandler(500)
+    def internal_server_error(_error):
+        db.session.rollback()
+        return render_template("500.html"), 500
 
     @app.after_request
     def add_security_headers(response):

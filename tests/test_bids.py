@@ -135,3 +135,64 @@ def test_closing_auction_creates_sale(app):
     sale = Sale.query.one()
     assert sale.buyer_id == bidder.id
     assert sale.final_price == Decimal("25.00")
+
+
+def test_detail_page_shows_reason_or_bid_form(app):
+    seller = User(username="seller", email="seller@example.com")
+    seller.set_password("test-password")
+    bidder = User(username="bidder", email="bidder@example.com")
+    bidder.set_password("test-password")
+    category = Category(name="Art")
+    item = _auction(seller, category)
+    db.session.add_all([seller, bidder, category, item])
+    db.session.commit()
+
+    client = app.test_client()
+    seller_detail = client.get(f"/auctions/{item.id}")
+    assert b"Log in" in seller_detail.data
+
+    _login(client, seller)
+    seller_detail = client.get(f"/auctions/{item.id}")
+    assert b"You cannot bid on your own auction." in seller_detail.data
+    assert b'name="amount"' not in seller_detail.data
+
+    client.get("/logout", follow_redirects=False)
+    account = client.get("/account")
+    if account.status_code == 302:
+        _login(client, bidder)
+    else:
+        client.post(
+            "/logout",
+            data={"csrf_token": _csrf_token(account)},
+            follow_redirects=False,
+        )
+        _login(client, bidder)
+
+    bidder_detail = client.get(f"/auctions/{item.id}")
+    assert b'name="amount"' in bidder_detail.data
+    assert b'min="10.01"' in bidder_detail.data
+
+
+def test_expired_auction_is_closed_automatically(app):
+    seller = User(username="seller", email="seller@example.com")
+    seller.set_password("test-password")
+    bidder = User(username="bidder", email="bidder@example.com")
+    bidder.set_password("test-password")
+    category = Category(name="Art")
+    item = _auction(
+        seller,
+        category,
+        datetime.utcnow() - timedelta(minutes=1),
+    )
+    db.session.add_all([seller, bidder, category, item])
+    db.session.flush()
+    db.session.add(Bid(amount=Decimal("25.00"), bidder=bidder, auction_item=item))
+    item.current_price = Decimal("25.00")
+    db.session.commit()
+
+    response = app.test_client().get("/")
+
+    assert response.status_code == 200
+    sale = Sale.query.one()
+    assert sale.buyer_id == bidder.id
+    assert sale.final_price == Decimal("25.00")

@@ -19,3 +19,10 @@ def test_security_headers_are_present(app):
     assert response.headers["X-Frame-Options"] == "DENY"
     assert "Content-Security-Policy" in response.headers
     assert "frame-ancestors 'none'" in response.headers["Content-Security-Policy"]
+
+
+def test_missing_page_uses_custom_404(app):
+    response = app.test_client().get("/missing-page")
+
+    assert response.status_code == 404
+    assert b"Page not found" in response.data

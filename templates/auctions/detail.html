@@ -37,9 +37,15 @@
             <form action="{{ url_for('bids.place_bid', item_id=auction.id) }}" method="post">
                 {{ logout_form.hidden_tag() }}
                 <label for="bid_amount">Bid amount</label>
-                <input id="bid_amount" name="amount" type="number" min="0.01" step="0.01" required>
+                <input id="bid_amount" name="amount" type="number" min="{{ '%.2f'|format(auction.minimum_bid) }}" step="0.01" required>
                 <button type="submit">Place bid</button>
             </form>
+        {% elif not current_user.is_authenticated %}
+            <p><a href="{{ url_for('auth.login', next=request.path) }}">Log in</a> to place a bid.</p>
+        {% elif auction.seller_id == current_user.id %}
+            <p><strong>You cannot bid on your own auction.</strong></p>
+        {% elif auction.is_expired or auction.sale is not none %}
+            <p><strong>This auction is closed and no longer accepting bids.</strong></p>
         {% endif %}
         {% if current_user.is_authenticated and auction.seller_id == current_user.id %}
             <form action="{{ url_for('bids.close_auction', item_id=auction.id) }}" method="post">

@@ -5,7 +5,7 @@
 Test run: 23 December 2026
 
 ```text
-19 passed, 2 warnings
+21 passed, 2 warnings
 ```
 
 The warnings are deprecation warnings from Flask-Markup compatibility code in Flask-WTF and do not cause test failures.
@@ -20,6 +20,8 @@ The pytest suite covers:
 - Watchlist add/remove behavior.
 - Sale creation from the highest bid.
 - Database constraints and foreign-key behavior.
+- Automatic sale creation when an expired auction is requested.
+- Custom 404 responses.
 
 Run all tests with:
 

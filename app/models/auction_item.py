@@ -1,4 +1,5 @@
 from datetime import datetime, timedelta, timezone
+from decimal import Decimal
 
 from app.extensions import db
 
@@ -81,3 +82,7 @@ class AuctionItem(db.Model):
         if self.end_time.tzinfo is not None:
             return datetime.now(timezone.utc) >= self.end_time
         return datetime.utcnow() >= self.end_time
+
+    @property
+    def minimum_bid(self):
+        return (self.current_price or Decimal("0.00")) + Decimal("0.01")

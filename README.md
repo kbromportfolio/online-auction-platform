@@ -60,7 +60,7 @@ I added keyword and category filtering to auction listings, plus minimum and max
 **Deliverables completed:** Search functionality, category and price filters, and paginated auction listings.
 
 ### Day 8 — Bidding, Watchlist and Transaction Features
-I implemented bidding functionality with validation, a watchlist feature for users to track auctions, and transaction handling for completed sales. Users can place bids, view their watchlist, and receive notifications for outbid events.
+I implemented bidding functionality with validation, a watchlist feature for users to track auctions, and transaction handling for completed sales. Users can place bids and view their watchlist.
 
 **Deliverables completed:** Bidding system, watchlist management, and transaction handling.
 
@@ -137,6 +137,7 @@ Open <http://127.0.0.1:5000>. The SQLite database is created at `instance/auctio
 - Category-based auction organization.
 - Auction image upload with file-type and size validation.
 - Bid submission with active-auction, positive-amount, low-bid, and self-bidding checks.
+- Automatic sale creation for expired auctions that have bids.
 - Watchlist add/remove actions and watchlist viewing.
 - Auction closing, bid history, sale creation, and sales history.
 - Responsive pages for registration, login, account, auctions, bids, watchlist, and sales.
@@ -174,4 +175,7 @@ Application screenshots are available in [`screenshots/`](screenshots/):
 - `register.png` - Registration page
 - `login.png` - Login page
 - `account.png` - Authenticated account page
+- `auction-create.png` - Auction creation form
+- `watchlist-empty.png` - Empty watchlist page
+- `purchases-sales.png` - Purchases and sales page
 

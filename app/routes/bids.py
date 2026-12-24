@@ -1,3 +1,4 @@
+from datetime import datetime
 from decimal import Decimal, InvalidOperation
 
 from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
@@ -21,6 +22,35 @@ def _parse_amount(value):
         return amount.quantize(Decimal("0.01"))
     except InvalidOperation:
         return None
+
+
+def close_expired_auctions():
+    expired_items = (
+        AuctionItem.query
+        .filter(AuctionItem.end_time <= datetime.utcnow())
+        .filter(
+            ~AuctionItem.id.in_(
+                db.session.query(Sale.auction_item_id)
+            )
+        )
+        .all()
+    )
+
+    for item in expired_items:
+        highest_bid = (
+            Bid.query.filter_by(auction_item_id=item.id)
+            .order_by(Bid.amount.desc(), Bid.created_at.asc())
+            .first()
+        )
+        if highest_bid is not None:
+            db.session.add(Sale(
+                auction_item_id=item.id,
+                buyer_id=highest_bid.bidder_id,
+                final_price=highest_bid.amount,
+            ))
+
+    if expired_items:
+        db.session.commit()
 
 
 @bids.route("/auctions/<int:item_id>/bid", methods=["POST"])
